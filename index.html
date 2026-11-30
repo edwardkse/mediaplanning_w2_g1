@@ -1,1030 +1,1265 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Group 1 – DECATHLON Media Planning Activity</title>
-  <style>
-    :root {
-      --primary: #0082c3;
-      --primary-dark: #005f91;
-      --accent: #ffea00;
-      --bg: #f4f7fa;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --warning: #d97706;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GROUP 2 – FRESH+</title>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #d1fae5;
+            --secondary: #f59e0b;
+            --secondary-light: #fef3c7;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
 
-    header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: #fff;
-      padding: 2rem 1.5rem 1.5rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    }
+        /* Header & Hero */
+        header {
+            background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+            color: white;
+            padding: 2.5rem 1.5rem 3.5rem;
+            text-align: center;
+        }
 
-    .header-inner {
-      max-width: 1050px;
-      margin: 0 auto;
-    }
+        header h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
 
-    header h1 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin-bottom: 0.35rem;
-    }
+        /* Container */
+        .container {
+            max-width: 960px;
+            margin: -2rem auto 0;
+            padding: 0 1.25rem;
+        }
 
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 1.25rem;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-    }
+        /* Group Info Bar */
+        .group-bar {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
 
-    .group-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
-      flex: 1;
-      min-width: 280px;
-    }
+        .group-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            flex: 1;
+        }
 
-    .group-meta input {
-      padding: 0.45rem 0.75rem;
-      border-radius: 6px;
-      border: none;
-      font-size: 0.9rem;
-      width: 100%;
-      max-width: 560px;
-    }
+        .group-inputs input {
+            padding: 0.55rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            min-width: 200px;
+            flex: 1;
+        }
 
-    .action-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            scrollbar-width: thin;
+        }
 
-    button {
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 600;
-      border-radius: 6px;
-      border: none;
-      padding: 0.5rem 0.95rem;
-      font-size: 0.88rem;
-      transition: all 0.15s ease;
-    }
+        .tab-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.75rem 1.15rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
 
-    .btn-accent {
-      background: var(--accent);
-      color: #0f172a;
-    }
-    .btn-accent:hover { background: #fde047; }
+        .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
 
-    .btn-outline-danger {
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-    }
-    .btn-outline-danger:hover { background: rgba(220, 38, 38, 0.85); border-color: transparent; }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
 
-    .nav-tabs {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      overflow-x: auto;
-    }
+        .tab-check {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #cbd5e1;
+        }
 
-    .nav-inner {
-      max-width: 1050px;
-      margin: 0 auto;
-      display: flex;
-      gap: 0.25rem;
-      padding: 0 1rem;
-    }
+        .tab-btn.active .tab-check {
+            background: #ffffff;
+        }
 
-    .tab-btn {
-      background: transparent;
-      color: var(--muted);
-      border-radius: 0;
-      padding: 0.9rem 1rem;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      border-bottom: 3px solid transparent;
-    }
+        .tab-btn.completed .tab-check {
+            background: #10b981;
+        }
 
-    .tab-btn:hover {
-      color: var(--primary);
-    }
+        .tab-btn.active.completed .tab-check {
+            background: #fef08a;
+        }
 
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-      font-weight: 700;
-    }
+        /* Sections */
+        .section {
+            display: none;
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            animation: fadeIn 0.25s ease;
+        }
 
-    main {
-      max-width: 1050px;
-      margin: 1.75rem auto 4rem;
-      padding: 0 1.25rem;
-    }
+        .section.active {
+            display: block;
+        }
 
-    .section {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-    .section.active {
-      display: block;
-    }
+        .section-header {
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+        .section-header h2 {
+            font-size: 1.5rem;
+            color: #064e3b;
+            margin-bottom: 0.35rem;
+        }
 
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
-    }
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
 
-    h2 {
-      font-size: 1.35rem;
-      color: var(--primary-dark);
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
+        /* Brief Cards */
+        .brief-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
 
-    h3 {
-      font-size: 1.08rem;
-      color: #0f172a;
-      margin: 1rem 0 0.5rem;
-    }
+        .brief-card {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 1.15rem;
+        }
 
-    p {
-      margin-bottom: 0.75rem;
-    }
+        .brief-card .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary-dark);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
 
-    .brief-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.85rem;
-      margin-top: 1rem;
-    }
+        .brief-card .value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #064e3b;
+        }
 
-    .brief-item {
-      background: #f8fafc;
-      border-left: 4px solid var(--primary);
-      padding: 0.85rem 1rem;
-      border-radius: 6px;
-    }
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
 
-    .brief-item span {
-      display: block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.45rem;
+            color: #1e293b;
+            font-size: 0.95rem;
+        }
 
-    .brief-item strong {
-      font-size: 1.02rem;
-      color: #0f172a;
-    }
+        .hint {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 0.45rem;
+        }
 
-    .field-group {
-      margin-bottom: 1.1rem;
-    }
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+        }
 
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.92rem;
-      margin-bottom: 0.35rem;
-      color: #1e293b;
-    }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
 
-    .hint {
-      font-weight: 400;
-      font-size: 0.84rem;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 0.35rem;
-    }
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
 
-    textarea, input[type="text"], input[type="number"], select {
-      width: 100%;
-      padding: 0.65rem 0.8rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--text);
-      background: #fff;
-      transition: border-color 0.15s;
-    }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
 
-    textarea:focus, input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(0, 130, 195, 0.15);
-    }
+        /* Persona Card */
+        .persona-box {
+            background: linear-gradient(to right bottom, #fffbeb, #fef3c7);
+            border: 1px solid #fde68a;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
 
-    textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
+        .persona-box h3 {
+            color: #92400e;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-    }
+        /* Competitor Table */
+        .comp-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            background: #f8fafc;
+            margin-bottom: 1.25rem;
+        }
 
-    .persona-box {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 10px;
-      padding: 1.2rem;
-      margin-top: 1rem;
-    }
+        .comp-card h3 {
+            color: #0f172a;
+            margin-bottom: 1rem;
+            font-size: 1.15rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
 
-    .swot-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-      margin-top: 0.75rem;
-    }
+        /* Budget Allocator */
+        .budget-banner {
+            background: #0f172a;
+            color: white;
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+            position: sticky;
+            top: 10px;
+            z-index: 10;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
 
-    .swot-card {
-      border-radius: 8px;
-      padding: 1rem;
-      border: 1px solid var(--border);
-    }
+        .budget-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
 
-    .swot-s { background: #f0fdf4; border-color: #bbf7d0; }
-    .swot-w { background: #fef2f2; border-color: #fecaca; }
-    .swot-o { background: #eff6ff; border-color: #bfdbfe; }
-    .swot-t { background: #fffbeb; border-color: #fde68a; }
+        .budget-stat span {
+            display: block;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 0.75rem 0 1rem;
-      font-size: 0.92rem;
-    }
+        .budget-stat strong {
+            font-size: 1.25rem;
+        }
 
-    th, td {
-      border: 1px solid var(--border);
-      padding: 0.65rem 0.75rem;
-      text-align: left;
-      vertical-align: top;
-    }
+        .progress-track {
+            height: 10px;
+            background: #334155;
+            border-radius: 999px;
+            overflow: hidden;
+        }
 
-    th {
-      background: #f1f5f9;
-      font-weight: 700;
-      color: #0f172a;
-    }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
 
-    .budget-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 1.25rem;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 2px solid var(--border);
-      margin-bottom: 1rem;
-    }
+        .progress-fill.over {
+            background: var(--danger);
+        }
 
-    .budget-banner.valid {
-      background: #f0fdf4;
-      border-color: var(--success);
-    }
+        .channel-row {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.15rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
 
-    .budget-banner.over {
-      background: #fef2f2;
-      border-color: var(--danger);
-    }
+        .channel-row.selected {
+            border-color: var(--primary);
+            background: #f0fdf4;
+        }
 
-    .budget-stat {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
+        .channel-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
 
-    .status-pill {
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: #e2e8f0;
-      color: #334155;
-    }
+        .channel-check {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
 
-    .status-pill.ok { background: #dcfce7; color: #166534; }
-    .status-pill.err { background: #fee2e2; color: #991b1b; }
-    .status-pill.warn { background: #fef3c7; color: #92400e; }
+        .channel-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
 
-    .section-footer {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 1.5rem;
-    }
+        .budget-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
+        .budget-input-wrap input {
+            width: 150px;
+            text-align: right;
+            font-weight: 700;
+        }
 
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-    .btn-secondary:hover { background: #cbd5e1; }
+        .channel-reason {
+            margin-top: 0.85rem;
+            display: none;
+        }
 
-    .save-toast {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      background: #0f172a;
-      color: #fff;
-      padding: 0.6rem 1rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 100;
-    }
-    .save-toast.show { opacity: 1; }
+        .channel-row.selected .channel-reason {
+            display: block;
+        }
 
-    @media print {
-      .nav-tabs, .action-btns, .section-footer { display: none !important; }
-      .section { display: block !important; page-break-inside: avoid; }
-      body { background: #fff; }
-      .card { box-shadow: none; border: 1px solid #ccc; }
-    }
-  </style>
+        .alert-msg {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .alert-warn {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .alert-ok {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .alert-err {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* Evaluation Table */
+        .kpi-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.25rem 0 1.75rem;
+            font-size: 0.95rem;
+        }
+
+        .kpi-table th,
+        .kpi-table td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .kpi-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .status-miss {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-good {
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .status-neutral {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        /* Buttons */
+        .btn-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.35rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        @media print {
+            header { background: #065f46 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .tabs, .btn-row, .group-bar .btn-outline, .group-bar .btn-primary { display: none !important; }
+            .section { display: block !important; box-shadow: none; border: 1px solid #ccc; margin-bottom: 1.5rem; page-break-inside: avoid; }
+            body { background: white; }
+        }
+    </style>
 </head>
 <body>
 
 <header>
-  <div class="header-inner">
-    <h1>GROUP 1 – DECATHLON</h1>
-
-    <div class="top-bar">
-      <div class="group-meta">
-        <input type="text" id="meta_members" data-save placeholder="Group Members (Names)" />
-      </div>
-      <div class="action-btns">
-        <button type="button" class="btn-accent" data-action="export">Export Group Answers (.txt)</button>
-        <button type="button" id="resetBtn" class="btn-outline-danger">Reset Form</button>
-      </div>
-    </div>
-  </div>
+    <h1>GROUP 2 – FRESH+</h1>
 </header>
 
-<nav class="nav-tabs" aria-label="Activity Sections">
-  <div class="nav-inner">
-    <button type="button" class="tab-btn active" data-target="sec-bg">Background</button>
-    <button type="button" class="tab-btn" data-target="sec-t1">Task 1: Target Audience</button>
-    <button type="button" class="tab-btn" data-target="sec-t2">Task 2: Competitors</button>
-    <button type="button" class="tab-btn" data-target="sec-t3">Task 3: Media Plan</button>
-    <button type="button" class="tab-btn" data-target="sec-t4">Task 4: Evaluation</button>
-  </div>
-</nav>
-
-<main>
-
-  <!-- SECTION 1: BACKGROUND -->
-  <section id="sec-bg" class="section active">
-    <div class="card">
-      <h2>Campaign Background</h2>
-      <p>You are a media planning agency appointed by <strong>DECATHLON</strong>, a sports and outdoor retail brand, to develop a media campaign targeting young Malaysians.</p>
-      <p>DECATHLON wants to encourage more young Malaysians to participate in sports and physical activities by promoting its affordable sports equipment, apparel and accessories.</p>
-      <p>The company wants to attract university students and young working adults who are interested in fitness, running, badminton, cycling, hiking and other recreational activities. Your task is to create a media plan that encourages young people to become more active while increasing awareness of the DECATHLON brand.</p>
-
-      <div class="brief-grid">
-        <div class="brief-item">
-          <span>Brand</span>
-          <strong>DECATHLON</strong>
+<div class="container">
+    <!-- Group Info Bar -->
+    <div class="group-bar">
+        <div class="group-inputs">
+            <input type="text" id="groupMembers" placeholder="Team Members' Names" oninput="saveAll()">
         </div>
-        <div class="brief-item">
-          <span>Campaign Theme</span>
-          <strong>“Move More. Live Better.”</strong>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+            <button class="btn btn-primary" style="padding: 0.45rem 0.95rem; font-size: 0.85rem;" onclick="downloadTxt()">&#128196; Download .TXT Report</button>
+            <button class="btn btn-outline" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;" onclick="resetForm()">Reset</button>
         </div>
-        <div class="brief-item">
-          <span>Target Audience</span>
-          <strong>Malaysians aged 18–30</strong>
-        </div>
-        <div class="brief-item">
-          <span>Campaign Duration</span>
-          <strong>4 Weeks</strong>
-        </div>
-        <div class="brief-item">
-          <span>Total Media Budget</span>
-          <strong>RM100,000</strong>
-        </div>
-        <div class="brief-item">
-          <span>Main Objective</span>
-          <strong>Increase brand awareness &amp; sports participation</strong>
-        </div>
-      </div>
     </div>
 
-    <div class="section-footer">
-      <span></span>
-      <button type="button" class="btn-primary" data-goto="sec-t1">Start Task 1: Target Audience &rarr;</button>
-    </div>
-  </section>
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchTab('sec-brief', this)"><span class="tab-check"></span>Brief</button>
+        <button class="tab-btn" onclick="switchTab('sec-task1', this)"><span class="tab-check"></span>Task 1: Target Audience</button>
+        <button class="tab-btn" onclick="switchTab('sec-task2', this)"><span class="tab-check"></span>Task 2: Competitors</button>
+        <button class="tab-btn" onclick="switchTab('sec-task3', this)"><span class="tab-check"></span>Task 3: Media Plan</button>
+        <button class="tab-btn" onclick="switchTab('sec-task4', this)"><span class="tab-check"></span>Task 4: Evaluation</button>
+    </nav>
 
-  <!-- SECTION 2: TASK 1 -->
-  <section id="sec-t1" class="section">
-    <div class="card">
-      <h2>Task 1: Identify Your Target Audience</h2>
-      <p>Work together as a media planning agency. Discuss who DECATHLON should target for this campaign across the four segmentation dimensions below.</p>
-
-      <div class="grid-2">
-        <div class="field-group">
-          <label for="t1_demo">Demographics</label>
-          <span class="hint">Age, gender, occupation, education and location.</span>
-          <textarea id="t1_demo" data-save placeholder="e.g., Students and entry-level workers aged 18–30 in Klang Valley, Penang, Johor Bahru..."></textarea>
+    <!-- SECTION 0: CAMPAIGN BRIEF -->
+    <section id="sec-brief" class="section active">
+        <div class="section-header">
+            <h2>Campaign Brief</h2>
+            <p>Review the client's core requirements before starting your media planning tasks.</p>
         </div>
 
-        <div class="field-group">
-          <label for="t1_psycho">Psychographics</label>
-          <span class="hint">Interests, lifestyle, values and attitudes towards sports and fitness.</span>
-          <textarea id="t1_psycho" data-save placeholder="e.g., Value-conscious, health-curious, social fitness enthusiasts..."></textarea>
+        <p style="margin-bottom: 1rem;">
+            <strong>Scenario:</strong> Your group has just been appointed as the media agency for a new Malaysian beverage brand called <strong>FRESH+</strong>, a healthy, low-sugar fruit drink. The company wants to launch its product in Malaysia and compete with established beverage brands such as <strong>Being Juice</strong> and <strong>Fruit Addicts</strong>. Your job is to develop a media plan that will help FRESH+ attract customers and create brand awareness.
+        </p>
+
+        <div class="brief-grid">
+            <div class="brief-card">
+                <div class="label">Product</div>
+                <div class="value">FRESH+ Healthy Fruit Drink</div>
+            </div>
+            <div class="brief-card">
+                <div class="label">Target Market</div>
+                <div class="value">Malaysians Aged 18–30</div>
+            </div>
+            <div class="brief-card">
+                <div class="label">Advertising Budget</div>
+                <div class="value">RM100,000</div>
+            </div>
+            <div class="brief-card">
+                <div class="label">Campaign Duration</div>
+                <div class="value">4 Weeks</div>
+            </div>
         </div>
 
-        <div class="field-group">
-          <label for="t1_behav">Behaviour</label>
-          <span class="hint">Shopping habits, sports participation and media consumption habits.</span>
-          <textarea id="t1_behav" data-save placeholder="e.g., Price-sensitive shoppers, weekend hikers/badminton players, mobile-first browsers..."></textarea>
+        <div class="brief-card" style="background: #fffbeb; border-color: #fde68a;">
+            <div class="label" style="color: #b45309;">Main Objective</div>
+            <div class="value" style="color: #78350f;">Increase brand awareness and attract potential customers.</div>
         </div>
 
-        <div class="field-group">
-          <label for="t1_media">Media Habits</label>
-          <span class="hint">Which social media platforms or traditional media do they use?</span>
-          <textarea id="t1_media" data-save placeholder="e.g., Heavy TikTok, Instagram Reels, YouTube viewers; LRT/MRT commuters..."></textarea>
+        <div class="btn-row" style="justify-content: flex-end;">
+            <button class="btn btn-primary" onclick="goToTab(1)">Start Task 1: Target Audience &rarr;</button>
         </div>
-      </div>
+    </section>
 
-      <div class="persona-box">
-        <h3>Discussion Question: Create One Target Audience Persona</h3>
-        <p style="font-size: 0.9rem; color: var(--muted);">Build a realistic profile representing your primary target customer.</p>
+    <!-- SECTION 1: TASK 1 -->
+    <section id="sec-task1" class="section">
+        <div class="section-header">
+            <h2>Task 1: Identify Your Target Audience</h2>
+            <p>Describe the Malaysian consumers aged 18–30 you want to reach and build ONE customer persona.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="t1_demo">1. Demographics</label>
+            <span class="hint">Who are they? Consider age range (18–30), income level, occupation (students, young professionals), education, and location (e.g., Klang Valley, urban areas).</span>
+            <textarea id="t1_demo" placeholder="Describe demographic profile..." oninput="saveAll()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="t1_psycho">2. Psychographics</label>
+            <span class="hint">What are their interests, lifestyles, health consciousness, and personal values?</span>
+            <textarea id="t1_psycho" placeholder="Describe lifestyle, interests, and values..." oninput="saveAll()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="t1_behav">3. Behavioural Habits</label>
+            <span class="hint">What are their beverage shopping habits (convenience stores, cafes, e-commerce) and media consumption habits (social media, streaming, commuting)?</span>
+            <textarea id="t1_behav" placeholder="Describe shopping and media consumption habits..." oninput="saveAll()"></textarea>
+        </div>
+
+        <div class="persona-box">
+            <h3>&#128100; Target Audience Persona Builder</h3>
+            <p style="font-size: 0.9rem; color: #78350f; margin-bottom: 1rem;">Create ONE realistic persona representing your ideal FRESH+ customer.</p>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="p_name">Persona Name &amp; Age</label>
+                    <input type="text" id="p_name" placeholder="e.g., Aina Sofea, 24" oninput="saveAll()">
+                </div>
+                <div class="form-group">
+                    <label for="p_job">Occupation &amp; Location</label>
+                    <input type="text" id="p_job" placeholder="e.g., Junior Marketing Executive, Petaling Jaya" oninput="saveAll()">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="p_bio">Persona Story, Pain Points &amp; Goals</label>
+                <textarea id="p_bio" placeholder="What does a typical day look like for this persona? Why would they choose a low-sugar drink like FRESH+?" oninput="saveAll()"></textarea>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" onclick="goToTab(0)">&larr; Brief</button>
+            <button class="btn btn-primary" onclick="goToTab(2)">Next: Task 2 (Competitors) &rarr;</button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: TASK 2 -->
+    <section id="sec-task2" class="section">
+        <div class="section-header">
+            <h2>Task 2: Analyse Your Competitors</h2>
+            <p>Study established brands such as <strong>Being Juice</strong> and <strong>Fruit Addicts</strong> to position FRESH+.</p>
+        </div>
+
         <div class="grid-2">
-          <div class="field-group">
-            <label for="p_name">Persona Name</label>
-            <input type="text" id="p_name" data-save placeholder="e.g., Aiman Hakim / Chloe Tan" />
-          </div>
-          <div class="field-group">
-            <label for="p_age">Age</label>
-            <input type="number" id="p_age" data-save min="18" max="30" placeholder="e.g., 22" />
-          </div>
-          <div class="field-group">
-            <label for="p_occ">Occupation &amp; Location</label>
-            <input type="text" id="p_occ" data-save placeholder="e.g., Final-year university student in Shah Alam" />
-          </div>
-          <div class="field-group">
-            <label for="p_platforms">Preferred Media Platforms</label>
-            <input type="text" id="p_platforms" data-save placeholder="e.g., TikTok, Instagram, YouTube Shorts" />
-          </div>
+            <div class="comp-card">
+                <h3>Competitor 1: Being Juice</h3>
+                <div class="form-group">
+                    <label for="c1_platforms">Advertising Platforms Used</label>
+                    <textarea id="c1_platforms" placeholder="Where do they advertise? (e.g., Instagram, retail displays, KOLs...)" oninput="saveAll()"></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="c1_sw">Strengths &amp; Weaknesses</label>
+                    <textarea id="c1_sw" placeholder="Strengths: ...&#10;Weaknesses: ..." oninput="saveAll()"></textarea>
+                </div>
+            </div>
+
+            <div class="comp-card">
+                <h3>Competitor 2: Fruit Addicts</h3>
+                <div class="form-group">
+                    <label for="c2_platforms">Advertising Platforms Used</label>
+                    <textarea id="c2_platforms" placeholder="Where do they advertise? (e.g., TikTok, mall kiosks, promos...)" oninput="saveAll()"></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="c2_sw">Strengths &amp; Weaknesses</label>
+                    <textarea id="c2_sw" placeholder="Strengths: ...&#10;Weaknesses: ..." oninput="saveAll()"></textarea>
+                </div>
+            </div>
         </div>
-        <div class="field-group" style="margin-bottom: 0;">
-          <label for="p_interests">Interests, Goals &amp; Pain Points</label>
-          <textarea id="p_interests" data-save placeholder="Describe their favourite sports, budget constraints, and what motivates them to stay active..."></textarea>
+
+        <div class="form-group">
+            <label for="t2_diff">How Can FRESH+ Differentiate Itself?</label>
+            <span class="hint">Highlight FRESH+'s unique selling proposition (e.g., low-sugar formula, pricing, local flavours, digital-first engagement).</span>
+            <textarea id="t2_diff" placeholder="Explain how FRESH+ will stand out from Being Juice and Fruit Addicts..." oninput="saveAll()"></textarea>
         </div>
-      </div>
-    </div>
 
-    <div class="section-footer">
-      <button type="button" class="btn-secondary" data-goto="sec-bg">&larr; Previous</button>
-      <button type="button" class="btn-primary" data-goto="sec-t2">Next: Task 2 Competitors &rarr;</button>
-    </div>
-  </section>
-
-  <!-- SECTION 3: TASK 2 -->
-  <section id="sec-t2" class="section">
-    <div class="card">
-      <h2>Task 2: Analyse the Competitors</h2>
-      <p>DECATHLON faces competition from brands such as <strong>Nike, Adidas, and Sports Direct</strong>. Discuss their media strategies and prepare a SWOT analysis for DECATHLON.</p>
-
-      <div class="field-group">
-        <label for="t2_comp_media">1. Competitor Media Platforms, Strengths &amp; Weaknesses</label>
-        <span class="hint">What media platforms do Nike, Adidas, and Sports Direct use? What are their strengths and weaknesses?</span>
-        <textarea id="t2_comp_media" data-save placeholder="Compare Nike/Adidas (high-budget celebrity/athlete endorsements, glossy video ads, high prices) vs. Sports Direct (multi-brand discounts, retail promos)..."></textarea>
-      </div>
-
-      <div class="field-group">
-        <label for="t2_diff">2. DECATHLON Differentiation</label>
-        <span class="hint">How can DECATHLON differentiate itself from these competitors?</span>
-        <textarea id="t2_diff" data-save placeholder="e.g., Accessible pricing for beginners, wide variety of sports under one roof, experiential in-store testing..."></textarea>
-      </div>
-
-      <h3>3. DECATHLON SWOT Analysis</h3>
-      <div class="swot-grid">
-        <div class="swot-card swot-s">
-          <label for="swot_s">Strengths (Internal)</label>
-          <textarea id="swot_s" data-save placeholder="List DECATHLON's internal advantages..."></textarea>
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="t2_opp1">Market Opportunity 1</label>
+                <textarea id="t2_opp1" placeholder="Identify the first gap or opportunity FRESH+ can explore..." oninput="saveAll()"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="t2_opp2">Market Opportunity 2</label>
+                <textarea id="t2_opp2" placeholder="Identify the second gap or opportunity FRESH+ can explore..." oninput="saveAll()"></textarea>
+            </div>
         </div>
-        <div class="swot-card swot-w">
-          <label for="swot_w">Weaknesses (Internal)</label>
-          <textarea id="swot_w" data-save placeholder="List DECATHLON's internal limitations..."></textarea>
-        </div>
-        <div class="swot-card swot-o">
-          <label for="swot_o">Opportunities (External — identify at least two)</label>
-          <textarea id="swot_o" data-save placeholder="1. Opportunity one...&#10;2. Opportunity two..."></textarea>
-        </div>
-        <div class="swot-card swot-t">
-          <label for="swot_t">Threats (External)</label>
-          <textarea id="swot_t" data-save placeholder="List external challenges or market threats..."></textarea>
-        </div>
-      </div>
-    </div>
 
-    <div class="section-footer">
-      <button type="button" class="btn-secondary" data-goto="sec-t1">&larr; Previous</button>
-      <button type="button" class="btn-primary" data-goto="sec-t3">Next: Task 3 Media Plan &rarr;</button>
-    </div>
-  </section>
-
-  <!-- SECTION 4: TASK 3 -->
-  <section id="sec-t3" class="section">
-    <div class="card">
-      <h2>Task 3: Develop a Media Plan (RM100,000 Budget)</h2>
-      <p>Select <strong>at least three</strong> media channels from the list below and allocate the exact <strong>RM100,000</strong> budget across your 4-week campaign.</p>
-
-      <div id="budgetBanner" class="budget-banner">
-        <div>
-          <div class="budget-stat">Total Allocated: RM <span id="totalAllocated">0</span> / RM 100,000</div>
-          <div style="font-size: 0.88rem; color: var(--muted);">Remaining Budget: RM <span id="remainingBudget">100,000</span> | Selected Channels: <span id="channelCount">0</span> (min. 3)</div>
+        <div class="btn-row">
+            <button class="btn btn-secondary" onclick="goToTab(1)">&larr; Task 1: Target Audience</button>
+            <button class="btn btn-primary" onclick="goToTab(3)">Next: Task 3 (Media Plan) &rarr;</button>
         </div>
-        <div id="budgetStatus" class="status-pill warn">Allocate RM 100,000</div>
-      </div>
+    </section>
 
-      <div style="overflow-x: auto;">
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 60px;">Select</th>
-              <th style="width: 220px;">Media Channel</th>
-              <th style="width: 150px;">Budget (RM)</th>
-              <th style="width: 80px;">Share</th>
-              <th>Why is this channel suitable for your target audience?</th>
-            </tr>
-          </thead>
-          <tbody id="channelTableBody">
-            <!-- Populated by JS -->
-          </tbody>
+    <!-- SECTION 3: TASK 3 -->
+    <section id="sec-task3" class="section">
+        <div class="section-header">
+            <h2>Task 3: Develop Your Media Plan</h2>
+            <p>Select at least <strong>THREE</strong> media channels, allocate your <strong>RM100,000</strong> budget over 4 weeks, and define your media scheduling strategy.</p>
+        </div>
+
+        <!-- Live Budget Tracker -->
+        <div class="budget-banner">
+            <div class="budget-stats">
+                <div class="budget-stat">
+                    <span>Total Budget</span>
+                    <strong>RM 100,000</strong>
+                </div>
+                <div class="budget-stat">
+                    <span>Allocated</span>
+                    <strong id="allocatedDisplay">RM 0</strong>
+                </div>
+                <div class="budget-stat">
+                    <span>Remaining</span>
+                    <strong id="remainingDisplay" style="color: #34d399;">RM 100,000</strong>
+                </div>
+                <div class="budget-stat">
+                    <span>Channels Selected</span>
+                    <strong id="channelsCountDisplay">0 / 3 min</strong>
+                </div>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="budgetBar"></div>
+            </div>
+        </div>
+
+        <div id="budgetAlert" class="alert-msg alert-warn">
+            Select at least 3 channels and allocate exactly RM100,000 to complete your budget plan.
+        </div>
+
+        <!-- Channel List -->
+        <div id="channelContainer">
+            <!-- TikTok -->
+            <div class="channel-row" id="row_tiktok">
+                <div class="channel-top">
+                    <label class="channel-check">
+                        <input type="checkbox" id="chk_tiktok" onchange="toggleChannel('tiktok')">
+                        TikTok
+                    </label>
+                    <div class="budget-input-wrap">
+                        <span>RM</span>
+                        <input type="number" id="amt_tiktok" min="0" max="100000" step="500" placeholder="0" disabled oninput="updateBudget()">
+                    </div>
+                </div>
+                <div class="channel-reason">
+                    <label for="why_tiktok" style="font-size:0.85rem;">Justification for selecting TikTok:</label>
+                    <textarea id="why_tiktok" style="min-height:65px;" placeholder="Why does TikTok fit our 18-30 Malaysian target audience?" oninput="saveAll()"></textarea>
+                </div>
+            </div>
+
+            <!-- Instagram -->
+            <div class="channel-row" id="row_instagram">
+                <div class="channel-top">
+                    <label class="channel-check">
+                        <input type="checkbox" id="chk_instagram" onchange="toggleChannel('instagram')">
+                        Instagram
+                    </label>
+                    <div class="budget-input-wrap">
+                        <span>RM</span>
+                        <input type="number" id="amt_instagram" min="0" max="100000" step="500" placeholder="0" disabled oninput="updateBudget()">
+                    </div>
+                </div>
+                <div class="channel-reason">
+                    <label for="why_instagram" style="font-size:0.85rem;">Justification for selecting Instagram:</label>
+                    <textarea id="why_instagram" style="min-height:65px;" placeholder="Why does Instagram fit our brand awareness and visual appeal goals?" oninput="saveAll()"></textarea>
+                </div>
+            </div>
+
+            <!-- YouTube -->
+            <div class="channel-row" id="row_youtube">
+                <div class="channel-top">
+                    <label class="channel-check">
+                        <input type="checkbox" id="chk_youtube" onchange="toggleChannel('youtube')">
+                        YouTube
+                    </label>
+                    <div class="budget-input-wrap">
+                        <span>RM</span>
+                        <input type="number" id="amt_youtube" min="0" max="100000" step="500" placeholder="0" disabled oninput="updateBudget()">
+                    </div>
+                </div>
+                <div class="channel-reason">
+                    <label for="why_youtube" style="font-size:0.85rem;">Justification for selecting YouTube:</label>
+                    <textarea id="why_youtube" style="min-height:65px;" placeholder="Why does YouTube fit our reach and frequency strategy?" oninput="saveAll()"></textarea>
+                </div>
+            </div>
+
+            <!-- Outdoor -->
+            <div class="channel-row" id="row_outdoor">
+                <div class="channel-top">
+                    <label class="channel-check">
+                        <input type="checkbox" id="chk_outdoor" onchange="toggleChannel('outdoor')">
+                        Outdoor Advertising (Billboards / Transit)
+                    </label>
+                    <div class="budget-input-wrap">
+                        <span>RM</span>
+                        <input type="number" id="amt_outdoor" min="0" max="100000" step="500" placeholder="0" disabled oninput="updateBudget()">
+                    </div>
+                </div>
+                <div class="channel-reason">
+                    <label for="why_outdoor" style="font-size:0.85rem;">Justification for selecting Outdoor Advertising:</label>
+                    <textarea id="why_outdoor" style="min-height:65px;" placeholder="Where would you place billboards/transit ads and why?" oninput="saveAll()"></textarea>
+                </div>
+            </div>
+
+            <!-- Influencer -->
+            <div class="channel-row" id="row_influencer">
+                <div class="channel-top">
+                    <label class="channel-check">
+                        <input type="checkbox" id="chk_influencer" onchange="toggleChannel('influencer')">
+                        Influencer Marketing
+                    </label>
+                    <div class="budget-input-wrap">
+                        <span>RM</span>
+                        <input type="number" id="amt_influencer" min="0" max="100000" step="500" placeholder="0" disabled oninput="updateBudget()">
+                    </div>
+                </div>
+                <div class="channel-reason">
+                    <label for="why_influencer" style="font-size:0.85rem;">Justification for selecting Influencer Marketing:</label>
+                    <textarea id="why_influencer" style="min-height:65px;" placeholder="What type of Malaysian creators/KOLs will you partner with and why?" oninput="saveAll()"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin: 1.75rem 0;">
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="t3_freq">Target Ad Frequency</label>
+                <span class="hint">How many times per week/campaign should audiences see your ads?</span>
+                <input type="text" id="t3_freq" placeholder="e.g., 3 to 4 times per week per user" oninput="saveAll()">
+            </div>
+            <div class="form-group">
+                <label for="t3_sched">Media Scheduling Strategy</label>
+                <span class="hint">Choose how your 4-week campaign runs:</span>
+                <select id="t3_sched" onchange="saveAll()">
+                    <option value="">-- Select Scheduling Pattern --</option>
+                    <option value="Continuous (Steady ad presence across all 4 weeks)">Continuous (Steady presence all 4 weeks)</option>
+                    <option value="Flighting (Alternating bursts of heavy ads and pauses)">Flighting (Alternating bursts and pauses)</option>
+                    <option value="Pulsing (Continuous baseline with heavy weekend/launch spikes)">Pulsing (Continuous baseline + heavy spikes)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="t3_sched_why">Explain Your Frequency &amp; Scheduling Choice</label>
+            <textarea id="t3_sched_why" placeholder="Why is this scheduling pattern and frequency effective for launching a new drink over 4 weeks?" oninput="saveAll()"></textarea>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" onclick="goToTab(2)">&larr; Task 2: Competitors</button>
+            <button class="btn btn-primary" onclick="goToTab(4)">Next: Task 4 (Evaluation) &rarr;</button>
+        </div>
+    </section>
+
+    <!-- SECTION 4: TASK 4 -->
+    <section id="sec-task4" class="section">
+        <div class="section-header">
+            <h2>Task 4: Evaluate Your Campaign</h2>
+            <p>Four weeks have passed. Analyse the client's campaign performance data against your original objectives.</p>
+        </div>
+
+        <table class="kpi-table">
+            <thead>
+                <tr>
+                    <th>Performance Indicator</th>
+                    <th>Original Objective</th>
+                    <th>Actual Result</th>
+                    <th>Benchmark Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Reach</strong></td>
+                    <td>75%</td>
+                    <td><strong>65%</strong></td>
+                    <td><span class="status-pill status-miss">Below Target (-10%)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Average Frequency</strong></td>
+                    <td>At least 3 times</td>
+                    <td><strong>2 times</strong></td>
+                    <td><span class="status-pill status-miss">Below Target (-1x)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Engagement Rate</strong></td>
+                    <td><em>Not specified</em></td>
+                    <td><strong>8%</strong></td>
+                    <td><span class="status-pill status-good">Strong Engagement</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Click-Through Rate (CTR)</strong></td>
+                    <td><em>Not specified</em></td>
+                    <td><strong>1.5%</strong></td>
+                    <td><span class="status-pill status-neutral">Moderate Traffic</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Conversion Rate</strong></td>
+                    <td><em>Not specified</em></td>
+                    <td><strong>2%</strong></td>
+                    <td><span class="status-pill status-neutral">Trial / Purchase</span></td>
+                </tr>
+            </tbody>
         </table>
-      </div>
 
-      <div class="grid-2" style="margin-top: 1rem;">
-        <div class="field-group">
-          <label for="t3_freq">Ad Frequency Strategy</label>
-          <span class="hint">Explain how frequently the audience should see the advertisements (e.g., per week).</span>
-          <textarea id="t3_freq" data-save placeholder="e.g., Target 3–4 exposures per user per week to build brand recall without causing ad fatigue..."></textarea>
+        <div class="form-group">
+            <label for="t4_achieved">1. Did Your Campaign Achieve Its Objectives?</label>
+            <span class="hint">Compare actual Reach (65%) and Frequency (2x) against the original targets (75% reach, 3x frequency).</span>
+            <textarea id="t4_achieved" placeholder="Explain whether the campaign met its primary objectives..." oninput="saveAll()"></textarea>
         </div>
 
-        <div class="field-group">
-          <label for="t3_sched">Media Scheduling Strategy</label>
-          <span class="hint">Choose continuity, flighting, or pulsing and justify your decision for the 4 weeks.</span>
-          <select id="t3_sched_type" data-save style="margin-bottom: 0.5rem;">
-            <option value="">-- Select Scheduling Strategy --</option>
-            <option value="Continuity">Continuity (Steady exposure across all 4 weeks)</option>
-            <option value="Flighting">Flighting (Heavy bursts alternating with zero-ad periods)</option>
-            <option value="Pulsing">Pulsing (Continuous baseline + heavier weekend/payday bursts)</option>
-          </select>
-          <textarea id="t3_sched" data-save placeholder="Justify why this scheduling pattern suits young Malaysians over the 4-week period..."></textarea>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-footer">
-      <button type="button" class="btn-secondary" data-goto="sec-t2">&larr; Previous</button>
-      <button type="button" class="btn-primary" data-goto="sec-t4">Next: Task 4 Evaluation &rarr;</button>
-    </div>
-  </section>
-
-  <!-- SECTION 5: TASK 4 -->
-  <section id="sec-t4" class="section">
-    <div class="card">
-      <h2>Task 4: Evaluate the Campaign Results</h2>
-      <p>After four weeks, DECATHLON receives the following post-campaign performance results. Review the data and answer the evaluation questions below.</p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Performance Indicator</th>
-            <th>Actual Result</th>
-            <th>Target</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Audience reach</strong></td>
-            <td>68%</td>
-            <td>80%</td>
-            <td><span class="status-pill err">Below Target (-12%)</span></td>
-          </tr>
-          <tr>
-            <td><strong>Average frequency</strong></td>
-            <td>2.5 times</td>
-            <td>3 times</td>
-            <td><span class="status-pill err">Below Target (-0.5)</span></td>
-          </tr>
-          <tr>
-            <td><strong>Engagement rate</strong></td>
-            <td>6%</td>
-            <td>Not specified</td>
-            <td><span class="status-pill ok">Strong Digital Benchmark</span></td>
-          </tr>
-          <tr>
-            <td><strong>Click-through rate (CTR)</strong></td>
-            <td>2%</td>
-            <td>Not specified</td>
-            <td><span class="status-pill ok">Solid Benchmark</span></td>
-          </tr>
-          <tr>
-            <td><strong>Conversion rate</strong></td>
-            <td>3%</td>
-            <td>Not specified</td>
-            <td><span class="status-pill ok">Healthy Conversion</span></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="grid-2">
-        <div class="field-group">
-          <label for="e_achieve">1. Did the campaign achieve its objectives? Which results were satisfactory?</label>
-          <textarea id="e_achieve" data-save placeholder="Evaluate awareness/reach goals vs. engagement, CTR, and conversion performance..."></textarea>
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="t4_well">2. Which Areas Performed Well?</label>
+                <span class="hint">Look at metrics like the 8% engagement rate and what that signals about creative appeal.</span>
+                <textarea id="t4_well" placeholder="Identify strong-performing areas..." oninput="saveAll()"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="t4_improve">3. What Areas Need Improvement?</label>
+                <span class="hint">Analyse why reach, frequency, CTR, or conversion might have fallen short.</span>
+                <textarea id="t4_improve" placeholder="Identify weak areas..." oninput="saveAll()"></textarea>
+            </div>
         </div>
 
-        <div class="field-group">
-          <label for="e_improve_areas">2. Which areas need improvement, and what could have caused the shortfall?</label>
-          <textarea id="e_improve_areas" data-save placeholder="Analyze why reach (68% vs 80%) and frequency (2.5 vs 3) fell short (e.g., budget spread too thin, narrow targeting, high CPMs)..."></textarea>
+        <div class="form-group">
+            <label for="t4_diff">4. What Would You Do Differently in Your Next Campaign?</label>
+            <textarea id="t4_diff" placeholder="Discuss strategic changes to budget split, targeting, creatives, or scheduling..." oninput="saveAll()"></textarea>
         </div>
-      </div>
 
-      <div class="field-group">
-        <label for="e_recs">3. Recommend Three Improvements for DECATHLON's Next Campaign</label>
-        <textarea id="e_recs" data-save placeholder="Recommendation 1: ...&#10;Recommendation 2: ...&#10;Recommendation 3: ..."></textarea>
-      </div>
-    </div>
+        <label style="margin-bottom: 0.75rem;">5. Provide THREE Specific Recommendations for Improving the Campaign</label>
+        <div class="form-group">
+            <input type="text" id="t4_rec1" placeholder="Recommendation 1 (e.g., Reallocate budget toward high-reach video formats...)" oninput="saveAll()">
+        </div>
+        <div class="form-group">
+            <input type="text" id="t4_rec2" placeholder="Recommendation 2 (e.g., Introduce retargeting ads to boost frequency from 2x to 3x+...)" oninput="saveAll()">
+        </div>
+        <div class="form-group">
+            <input type="text" id="t4_rec3" placeholder="Recommendation 3 (e.g., Add promo codes or sampling vouchers to lift 2% conversion...)" oninput="saveAll()">
+        </div>
 
-    <div class="section-footer">
-      <button type="button" class="btn-secondary" data-goto="sec-t3">&larr; Previous</button>
-      <button type="button" class="btn-accent" data-action="export">Export Group Answers (.txt)</button>
-    </div>
-  </section>
-
-</main>
-
-<div id="saveToast" class="save-toast">Progress auto-saved</div>
+        <div class="btn-row">
+            <button class="btn btn-secondary" onclick="goToTab(3)">&larr; Task 3: Media Plan</button>
+            <button class="btn btn-primary" onclick="downloadTxt()">&#128196; Download .TXT Report</button>
+        </div>
+    </section>
+</div>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
     const CHANNELS = [
-      { id: "tiktok", name: "TikTok" },
-      { id: "instagram", name: "Instagram" },
-      { id: "youtube", name: "YouTube" },
-      { id: "facebook", name: "Facebook" },
-      { id: "outdoor", name: "Outdoor advertising (billboards or transit ads)" },
-      { id: "influencer", name: "Influencer marketing" }
+        { id: 'tiktok', name: 'TikTok' },
+        { id: 'instagram', name: 'Instagram' },
+        { id: 'youtube', name: 'YouTube' },
+        { id: 'outdoor', name: 'Outdoor Advertising (Billboards)' },
+        { id: 'influencer', name: 'Influencer Marketing' }
     ];
 
-    const STORAGE_KEY = "decathlon_group1_worksheet_v4";
+    const TEXT_FIELDS = [
+        'groupMembers',
+        't1_demo', 't1_psycho', 't1_behav', 'p_name', 'p_job', 'p_bio',
+        'c1_platforms', 'c1_sw', 'c2_platforms', 'c2_sw', 't2_diff', 't2_opp1', 't2_opp2',
+        'why_tiktok', 'why_instagram', 'why_youtube', 'why_outdoor', 'why_influencer',
+        't3_freq', 't3_sched', 't3_sched_why',
+        't4_achieved', 't4_well', 't4_improve', 't4_diff', 't4_rec1', 't4_rec2', 't4_rec3'
+    ];
 
-    // Safe storage wrapper (prevents SecurityError in sandboxed iframes from breaking JS execution)
-    const safeStorage = {
-      get(key) {
-        try { return window.localStorage.getItem(key); } catch (e) { return null; }
-      },
-      set(key, val) {
-        try { window.localStorage.setItem(key, val); } catch (e) {}
-      },
-      remove(key) {
-        try { window.localStorage.removeItem(key); } catch (e) {}
-      }
-    };
+    function switchTab(sectionId, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
 
-    // 1. Build Task 3 Channel Table
-    const tbody = document.getElementById("channelTableBody");
-    if (tbody) {
-      CHANNELS.forEach(function (ch) {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td style="text-align:center;">
-            <input type="checkbox" id="ch_sel_${ch.id}" data-ch-check="${ch.id}" data-save style="width:18px;height:18px;accent-color:var(--primary);cursor:pointer;" />
-          </td>
-          <td><label for="ch_sel_${ch.id}" style="margin:0;cursor:pointer;">${ch.name}</label></td>
-          <td>
-            <input type="number" id="ch_amt_${ch.id}" data-ch-amt="${ch.id}" data-save min="0" max="100000" step="500" placeholder="0" />
-          </td>
-          <td id="ch_pct_${ch.id}" style="font-weight:600;color:var(--muted);">0%</td>
-          <td>
-            <input type="text" id="ch_why_${ch.id}" data-save placeholder="Explain suitability for young Malaysians..." />
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
+        document.getElementById(sectionId).classList.add('active');
+        btn.classList.add('active');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 2. Budget Calculation
+    function goToTab(index) {
+        const tabs = document.querySelectorAll('.tab-btn');
+        if (tabs[index]) {
+            tabs[index].click();
+        }
+    }
+
+    function toggleChannel(id) {
+        const chk = document.getElementById('chk_' + id);
+        const amt = document.getElementById('amt_' + id);
+        const row = document.getElementById('row_' + id);
+
+        if (chk.checked) {
+            amt.disabled = false;
+            row.classList.add('selected');
+        } else {
+            amt.disabled = true;
+            amt.value = '';
+            row.classList.remove('selected');
+        }
+        updateBudget();
+    }
+
     function updateBudget() {
-      let total = 0;
-      let selectedCount = 0;
+        let total = 0;
+        let count = 0;
 
-      CHANNELS.forEach(function (ch) {
-        const chk = document.getElementById("ch_sel_" + ch.id);
-        const amtInput = document.getElementById("ch_amt_" + ch.id);
-        const pctCell = document.getElementById("ch_pct_" + ch.id);
-        if (!chk || !amtInput || !pctCell) return;
-
-        let val = parseFloat(amtInput.value) || 0;
-        if (!chk.checked) {
-          val = 0;
-        } else {
-          selectedCount++;
-        }
-
-        total += val;
-        const pct = val > 0 ? ((val / 100000) * 100).toFixed(1) : "0";
-        pctCell.textContent = pct + "%";
-      });
-
-      const remaining = 100000 - total;
-      const totalEl = document.getElementById("totalAllocated");
-      const remEl = document.getElementById("remainingBudget");
-      const countEl = document.getElementById("channelCount");
-      if (totalEl) totalEl.textContent = total.toLocaleString();
-      if (remEl) remEl.textContent = remaining.toLocaleString();
-      if (countEl) countEl.textContent = selectedCount;
-
-      const banner = document.getElementById("budgetBanner");
-      const status = document.getElementById("budgetStatus");
-      if (banner && status) {
-        banner.classList.remove("valid", "over");
-        status.classList.remove("ok", "err", "warn");
-
-        if (total === 100000 && selectedCount >= 3) {
-          banner.classList.add("valid");
-          status.classList.add("ok");
-          status.textContent = "Valid Plan (RM100,000 & 3+ Channels)";
-        } else if (total > 100000) {
-          banner.classList.add("over");
-          status.classList.add("err");
-          status.textContent = "Over Budget by RM " + (total - 100000).toLocaleString();
-        } else if (total === 100000 && selectedCount < 3) {
-          status.classList.add("warn");
-          status.textContent = "Select at least 3 channels";
-        } else {
-          status.classList.add("warn");
-          status.textContent = "RM " + remaining.toLocaleString() + " left to allocate";
-        }
-      }
-    }
-
-    // 3. Tab Navigation
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const sections = document.querySelectorAll(".section");
-
-    function goTo(targetId) {
-      tabBtns.forEach(function (b) {
-        b.classList.toggle("active", b.dataset.target === targetId);
-      });
-      sections.forEach(function (s) {
-        s.classList.toggle("active", s.id === targetId);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // Delegated click handler for all buttons (Tabs, Next/Previous, Export, Reset)
-    let resetConfirmTimer = null;
-    document.addEventListener("click", function (e) {
-      const tabBtn = e.target.closest(".tab-btn");
-      if (tabBtn && tabBtn.dataset.target) {
-        goTo(tabBtn.dataset.target);
-        return;
-      }
-
-      const gotoBtn = e.target.closest("[data-goto]");
-      if (gotoBtn) {
-        goTo(gotoBtn.dataset.goto);
-        return;
-      }
-
-      const exportBtn = e.target.closest("[data-action='export']");
-      if (exportBtn) {
-        exportSummary();
-        return;
-      }
-
-      const resetBtn = e.target.closest("#resetBtn");
-      if (resetBtn) {
-        if (resetBtn.dataset.confirming !== "true") {
-          resetBtn.dataset.confirming = "true";
-          resetBtn.textContent = "Click again to confirm reset";
-          clearTimeout(resetConfirmTimer);
-          resetConfirmTimer = setTimeout(function () {
-            resetBtn.dataset.confirming = "false";
-            resetBtn.textContent = "Reset Form";
-          }, 3500);
-        } else {
-          clearTimeout(resetConfirmTimer);
-          resetBtn.dataset.confirming = "false";
-          resetBtn.textContent = "Reset Form";
-          performReset();
-        }
-      }
-    });
-
-    // 4. Auto-save & Channel Input Handling
-    let toastTimer = null;
-    function showToast(msg) {
-      const t = document.getElementById("saveToast");
-      if (!t) return;
-      t.textContent = msg || "Progress auto-saved";
-      t.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1500);
-    }
-
-    function saveForm() {
-      const data = {};
-      document.querySelectorAll("[data-save]").forEach(function (el) {
-        data[el.id] = el.type === "checkbox" ? el.checked : el.value;
-      });
-      safeStorage.set(STORAGE_KEY, JSON.stringify(data));
-      showToast("Progress auto-saved");
-    }
-
-    function loadForm() {
-      const raw = safeStorage.get(STORAGE_KEY);
-      if (!raw) {
-        updateBudget();
-        return;
-      }
-      try {
-        const data = JSON.parse(raw);
-        document.querySelectorAll("[data-save]").forEach(function (el) {
-          if (data[el.id] !== undefined) {
-            if (el.type === "checkbox") el.checked = data[el.id];
-            else el.value = data[el.id];
-          }
+        CHANNELS.forEach(ch => {
+            const chk = document.getElementById('chk_' + ch.id);
+            const amt = parseFloat(document.getElementById('amt_' + ch.id).value) || 0;
+            if (chk.checked) {
+                count++;
+                total += amt;
+            }
         });
-      } catch (e) {}
-      updateBudget();
-    }
 
-    document.addEventListener("input", function (e) {
-      if (e.target.dataset && e.target.dataset.chAmt) {
-        const id = e.target.dataset.chAmt;
-        const amt = parseFloat(e.target.value) || 0;
-        const chk = document.getElementById("ch_sel_" + id);
-        if (amt > 0 && chk && !chk.checked) chk.checked = true;
-        updateBudget();
-      }
-      if (e.target.matches("[data-save]")) {
-        saveForm();
-      }
-    });
+        const remaining = 100000 - total;
+        const pct = Math.min((total / 100000) * 100, 100);
 
-    document.addEventListener("change", function (e) {
-      if (e.target.dataset && e.target.dataset.chCheck) {
-        updateBudget();
-      }
-      if (e.target.matches("[data-save]")) {
-        saveForm();
-      }
-    });
+        document.getElementById('allocatedDisplay').textContent = 'RM ' + total.toLocaleString();
+        const remEl = document.getElementById('remainingDisplay');
+        remEl.textContent = 'RM ' + remaining.toLocaleString();
+        remEl.style.color = remaining < 0 ? '#f87171' : (remaining === 0 ? '#34d399' : '#fbbf24');
 
-    function performReset() {
-      safeStorage.remove(STORAGE_KEY);
-      document.querySelectorAll("[data-save]").forEach(function (el) {
-        if (el.type === "checkbox") el.checked = false;
-        else el.value = "";
-      });
-      updateBudget();
-      showToast("Form cleared");
-    }
+        document.getElementById('channelsCountDisplay').textContent = count + ' / 3 min';
 
-    // 5. Export Summary (.txt download + modal preview fallback for sandboxed browsers)
-    function val(id) {
-      const el = document.getElementById(id);
-      return el ? el.value.trim() || "(Not answered)" : "";
-    }
-
-    function exportSummary() {
-      let channelLines = "";
-      let total = 0;
-      CHANNELS.forEach(function (ch) {
-        const checked = document.getElementById("ch_sel_" + ch.id).checked;
-        const amt = parseFloat(document.getElementById("ch_amt_" + ch.id).value) || 0;
-        const why = document.getElementById("ch_why_" + ch.id).value.trim();
-        if (checked || amt > 0) {
-          total += amt;
-          channelLines += "- " + ch.name + ": RM " + amt.toLocaleString() + " (" + ((amt / 100000) * 100).toFixed(1) + "%) | Reason: " + (why || "N/A") + "\n";
+        const bar = document.getElementById('budgetBar');
+        bar.style.width = pct + '%';
+        if (total > 100000) {
+            bar.classList.add('over');
+        } else {
+            bar.classList.remove('over');
         }
-      });
 
-      const text = [
-        "====================================================",
-        "GROUP 1 – DECATHLON",
-        'Campaign: "Move More. Live Better." (4 Weeks | RM100,000)',
-        "Members: " + val("meta_members"),
-        "====================================================",
-        "",
-        "TASK 1: TARGET AUDIENCE",
-        "- Demographics: " + val("t1_demo"),
-        "- Psychographics: " + val("t1_psycho"),
-        "- Behaviour: " + val("t1_behav"),
-        "- Media Habits: " + val("t1_media"),
-        "",
-        "Target Persona:",
-        "- Name: " + val("p_name") + " | Age: " + val("p_age"),
-        "- Occupation & Location: " + val("p_occ"),
-        "- Preferred Platforms: " + val("p_platforms"),
-        "- Interests & Pain Points: " + val("p_interests"),
-        "",
-        "----------------------------------------------------",
-        "TASK 2: COMPETITOR & SWOT ANALYSIS",
-        "- Competitor Media, Strengths & Weaknesses: " + val("t2_comp_media"),
-        "- DECATHLON Differentiation: " + val("t2_diff"),
-        "- Strengths: " + val("swot_s"),
-        "- Weaknesses: " + val("swot_w"),
-        "- Opportunities (min. 2): " + val("swot_o"),
-        "- Threats: " + val("swot_t"),
-        "",
-        "----------------------------------------------------",
-        "TASK 3: MEDIA PLAN (TOTAL: RM " + total.toLocaleString() + " / RM 100,000)",
-        (channelLines || "(No channels selected)\n") + "- Frequency Strategy: " + val("t3_freq"),
-        "- Scheduling Strategy (" + val("t3_sched_type") + "): " + val("t3_sched"),
-        "",
-        "----------------------------------------------------",
-        "TASK 4: CAMPAIGN EVALUATION",
-        "- Objectives Achieved & Satisfactory Metrics: " + val("e_achieve"),
-        "- Areas for Improvement & Root Causes: " + val("e_improve_areas"),
-        "- Three Recommendations for Next Campaign: " + val("e_recs")
-      ].join("\n");
+        const alertBox = document.getElementById('budgetAlert');
+        if (total > 100000) {
+            alertBox.className = 'alert-msg alert-err';
+            alertBox.textContent = 'Over budget by RM ' + Math.abs(remaining).toLocaleString() + '! Please reduce your channel allocations.';
+        } else if (count < 3) {
+            alertBox.className = 'alert-msg alert-warn';
+            alertBox.textContent = 'Please select at least 3 media channels (' + (3 - count) + ' more needed).';
+        } else if (remaining > 0) {
+            alertBox.className = 'alert-msg alert-warn';
+            alertBox.textContent = 'You still have RM ' + remaining.toLocaleString() + ' unallocated. Allocate the full RM100,000.';
+        } else {
+            alertBox.className = 'alert-msg alert-ok';
+            alertBox.textContent = 'Great! All RM100,000 is allocated across ' + count + ' channels.';
+        }
 
-      try {
-        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "Group1_Decathlon_Media_Plan.txt";
-        a.style.display = "none";
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function () {
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }, 200);
-        showToast("Exported Group1_Decathlon_Media_Plan.txt");
-      } catch (err) {
-        alert(text);
-      }
+        saveAll();
     }
 
-    loadForm();
-  });
+    function updateCompletionBadges() {
+        const tabs = document.querySelectorAll('.tab-btn');
+        // Brief always complete
+        tabs[0].classList.add('completed');
+
+        // Task 1
+        const t1Done = ['t1_demo', 't1_psycho', 't1_behav', 'p_name'].every(id => document.getElementById(id).value.trim() !== '');
+        tabs[1].classList.toggle('completed', t1Done);
+
+        // Task 2
+        const t2Done = ['c1_platforms', 'c2_platforms', 't2_diff', 't2_opp1', 't2_opp2'].every(id => document.getElementById(id).value.trim() !== '');
+        tabs[2].classList.toggle('completed', t2Done);
+
+        // Task 3
+        let total = 0, count = 0;
+        CHANNELS.forEach(ch => {
+            if (document.getElementById('chk_' + ch.id).checked) {
+                count++;
+                total += parseFloat(document.getElementById('amt_' + ch.id).value) || 0;
+            }
+        });
+        const t3Done = count >= 3 && total === 100000 && document.getElementById('t3_sched').value !== '';
+        tabs[3].classList.toggle('completed', t3Done);
+
+        // Task 4
+        const t4Done = ['t4_achieved', 't4_well', 't4_improve', 't4_rec1', 't4_rec2', 't4_rec3'].every(id => document.getElementById(id).value.trim() !== '');
+        tabs[4].classList.toggle('completed', t4Done);
+    }
+
+    function saveAll() {
+        const data = {};
+        TEXT_FIELDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) data[id] = el.value;
+        });
+
+        data.channels = {};
+        CHANNELS.forEach(ch => {
+            data.channels[ch.id] = {
+                checked: document.getElementById('chk_' + ch.id).checked,
+                amount: document.getElementById('amt_' + ch.id).value
+            };
+        });
+
+        try {
+            localStorage.setItem('freshPlusWorkbook_v1', JSON.stringify(data));
+        } catch (e) {}
+
+        updateCompletionBadges();
+    }
+
+    function loadAll() {
+        try {
+            const raw = localStorage.getItem('freshPlusWorkbook_v1');
+            if (!raw) {
+                updateCompletionBadges();
+                return;
+            }
+            const data = JSON.parse(raw);
+            TEXT_FIELDS.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && data[id] !== undefined) el.value = data[id];
+            });
+
+            if (data.channels) {
+                CHANNELS.forEach(ch => {
+                    const chData = data.channels[ch.id];
+                    if (chData) {
+                        const chk = document.getElementById('chk_' + ch.id);
+                        const amt = document.getElementById('amt_' + ch.id);
+                        const row = document.getElementById('row_' + ch.id);
+                        chk.checked = !!chData.checked;
+                        amt.disabled = !chData.checked;
+                        amt.value = chData.amount || '';
+                        row.classList.toggle('selected', !!chData.checked);
+                    }
+                });
+            }
+            updateBudget();
+        } catch (e) {}
+    }
+
+    function resetForm() {
+        if (!confirm('Are you sure you want to clear all answers in this workbook?')) return;
+        localStorage.removeItem('freshPlusWorkbook_v1');
+        TEXT_FIELDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+        });
+        CHANNELS.forEach(ch => {
+            document.getElementById('chk_' + ch.id).checked = false;
+            const amt = document.getElementById('amt_' + ch.id);
+            amt.value = '';
+            amt.disabled = true;
+            document.getElementById('row_' + ch.id).classList.remove('selected');
+        });
+        updateBudget();
+    }
+
+    function downloadTxt() {
+        const g = id => document.getElementById(id).value.trim() || '[Not completed]';
+        let channelLines = '';
+        let total = 0;
+        CHANNELS.forEach(ch => {
+            if (document.getElementById('chk_' + ch.id).checked) {
+                const amt = parseFloat(document.getElementById('amt_' + ch.id).value) || 0;
+                total += amt;
+                channelLines += `- ${ch.name}: RM ${amt.toLocaleString()}\n  Justification: ${g('why_' + ch.id)}\n`;
+            }
+        });
+        if (!channelLines) channelLines = '- No channels selected\n';
+
+        const text = `GROUP 2 – FRESH+ MEDIA AGENCY SIMULATION
+==================================================
+Group: Group 2
+Members: ${g('groupMembers')}
+
+TASK 1: IDENTIFY YOUR TARGET AUDIENCE
+--------------------------------------------------
+Demographics:
+${g('t1_demo')}
+
+Psychographics:
+${g('t1_psycho')}
+
+Behavioural Habits:
+${g('t1_behav')}
+
+Customer Persona: ${g('p_name')} (${g('p_job')})
+${g('p_bio')}
+
+TASK 2: ANALYSE YOUR COMPETITORS
+--------------------------------------------------
+Being Juice - Advertising Platforms:
+${g('c1_platforms')}
+
+Being Juice - Strengths & Weaknesses:
+${g('c1_sw')}
+
+Fruit Addicts - Advertising Platforms:
+${g('c2_platforms')}
+
+Fruit Addicts - Strengths & Weaknesses:
+${g('c2_sw')}
+
+How FRESH+ Can Differentiate Itself:
+${g('t2_diff')}
+
+Opportunity 1:
+${g('t2_opp1')}
+
+Opportunity 2:
+${g('t2_opp2')}
+
+TASK 3: DEVELOP YOUR MEDIA PLAN
+--------------------------------------------------
+Total Budget Allocated: RM ${total.toLocaleString()} / RM 100,000
+
+Selected Media Channels:
+${channelLines}
+Target Ad Frequency: ${g('t3_freq')}
+Media Scheduling Strategy: ${g('t3_sched')}
+Rationale:
+${g('t3_sched_why')}
+
+TASK 4: EVALUATE YOUR CAMPAIGN
+--------------------------------------------------
+1. Did your campaign achieve its objectives?
+${g('t4_achieved')}
+
+2. Which areas performed well?
+${g('t4_well')}
+
+3. What areas need improvement?
+${g('t4_improve')}
+
+4. What would you do differently in your next campaign?
+${g('t4_diff')}
+
+5. Three Recommendations:
+1) ${g('t4_rec1')}
+2) ${g('t4_rec2')}
+3) ${g('t4_rec3')}
+`;
+
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'GROUP_2_FRESH_Plus_Submission.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener('DOMContentLoaded', loadAll);
 </script>
+
 </body>
 </html>
